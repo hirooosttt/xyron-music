@@ -1,0 +1,19 @@
+# сборка
+/target
+*.exe
+*.zip
+error.log
+
+# личное: музыка, тексты, персонажи, настройки, фото
+/Song/*
+!/Song/.gitkeep
+/data
+/cache
+/photo anime
+/Мои фото
+README.local.md
+
+# служебное
+.claude
+.env*
+Thumbs.db

@@ -1,0 +1,55 @@
+[package]
+name = "xyron-music"
+version = "1.0.0"
+edition = "2021"
+build = "build.rs"
+description = "Xyron Music - lightweight kinetic-lyrics music player"
+
+[[bin]]
+name = "xyron-music"
+path = "src/main.rs"
+
+[dependencies]
+symphonia = { version = "0.5.5", default-features = false, features = ["mp3", "flac", "wav", "pcm", "ogg", "vorbis", "aac", "isomp4", "alac"] }
+fontdue = { version = "0.9.3", default-features = false, features = ["std", "hashbrown"] }
+png = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dependencies.windows]
+version = "0.62.2"
+features = [
+  "Win32_Foundation", "Win32_Security",
+  "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common",
+  "Win32_Graphics_Dwm", "Win32_Graphics_Gdi",
+  "Win32_Media", "Win32_Media_Audio", "Win32_Media_KernelStreaming", "Win32_Media_Multimedia",
+  "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_System_Console",
+  "Win32_System_Performance", "Win32_System_Variant", "Win32_System_WinRT", "Win32_System_ProcessStatus", "Win32_System_Memory",
+  "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_Shell_PropertiesSystem",
+  "Win32_UI_WindowsAndMessaging",
+  "Foundation", "Media", "Media_Playback", "Storage", "Storage_Streams",
+]
+
+[build-dependencies]
+winresource = "0.1"
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D_Fxc", "Win32_Graphics_Hlsl"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.fast]
+inherits = "release"
+lto = "off"
+codegen-units = 16
+incremental = true
+panic = "unwind"
+strip = false
